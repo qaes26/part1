@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قضايا معاصرة - أسامة النمراوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- تنسيقات عامة --- */
+        :root {
+            --primary-color: #2c3e50;    /* أزرق غامق */
+            --secondary-color: #34495e;  /* أزرق رمادي */
+            --accent-color: #e74c3c;     /* أحمر للتنبيهات */
+            --light-bg: #f9f9f9;         /* خلفية فاتحة */
+            --white: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        /* --- ترويسة الموقع (Header) --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            color: #ecf0f1;
+            margin-bottom: 20px;
+        }
+
+        header .student-badge {
+            background-color: rgba(255,255,255,0.15);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+        }
+
+        /* --- شريط التنقل (Navbar) --- */
+        nav {
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* تأثير الخط تحت الروابط */
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            right: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- هيكل المحتوى الرئيسي --- */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-card {
+            background-color: var(--white);
+            margin-bottom: 40px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            position: relative;
+        }
+
+        h2::before {
+            content: '■';
+            color: var(--accent-color);
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            color: #2980b9;
+            margin: 25px 0 15px 0;
+            font-size: 1.4rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        ul, ol {
+            margin-right: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* --- جداول المقارنة --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* --- القوائم المنسدلة (Accordion) --- */
+        .accordion-container {
+            margin-top: 20px;
+        }
+
+        .accordion-btn {
+            background-color: #f1f2f6;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 20px;
+            width: 100%;
+            text-align: right;
+            border: none;
+            outline: none;
+            transition: 0.4s;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .accordion-btn:hover, .accordion-btn.active {
+            background-color: #d6eaf8;
+            color: #2980b9;
+        }
+
+        .accordion-content {
+            padding: 0 25px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            border-left: 4px solid var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .accordion-content p {
+            padding: 20px 0;
+        }
+
+        /* --- زر الانتقال للاختبار --- */
+        .quiz-cta {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+            background-color: #e8f6f3;
+            border-radius: 20px;
+            border: 2px dashed var(--primary-color);
+        }
+
+        .quiz-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .quiz-btn:hover {
+            transform: scale(1.05);
+            background-color: #c0392b;
+        }
+
+        /* --- التذييل (Footer) --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* --- التجاوب مع الهواتف --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            nav ul { flex-direction: column; }
+            nav ul li { margin: 5px 0; }
+            .section-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>قضايا معاصرة: الديمقراطية وإشكالياتها</h1>
+    <p class="subtitle">دراسة تحليلية شاملة: المفهوم، التاريخ، الواقع العربي، والحالة الأردنية</p>
+    <div class="student-badge">إعداد الطالب: أسامة علي النمراوي</div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#concept">1. المفهوم والتاريخ</a></li>
+        <li><a href="#types">2. أشكال الديمقراطية</a></li>
+        <li><a href="#comparison">3. الشورى والديمقراطية</a></li>
+        <li><a href="#jordan">4. الحالة الأردنية</a></li>
+        <li><a href="#problems">5. الإشكاليات الثمانية</a></li>
+        <li><a href="quiz.html" style="color: var(--accent-color);">★ انتقل للاختبار</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <section id="concept" class="section-card">
+        <h2>1. الديمقراطية: المفهوم والتطور التاريخي</h2>
+        <p>
+            <strong>أولاً: التعريف اللغوي:</strong> كلمة يونانية الأصل تتكون من مقطعين: 
+            (Demos) وتعني الشعب، و (Kratia) وتعني الحكم أو السلطة. إذن هي: <strong>"حكم الشعب"</strong>.
+        </p>
+        <p>
+            <strong>ثانياً: التعريف الاصطلاحي:</strong> هي شكل من أشكال الحكم يمارس فيه المواطنون السلطة، سواء بشكل مباشر أو من خلال ممثلين، وتقوم على مبادئ الحرية، المساواة، وسيادة القانون.
+        </p>
+        
+        <h3>مراحل التطور التاريخي للديمقراطية:</h3>
+        <ol>
+            <li>
+                <strong>الديمقراطية البدائية (العسكرية):</strong> 
+                عرفتها المجتمعات القبلية القديمة. كانت السلطة لأقوى رجل في القبيلة، ولكن بوجود "مجلس للمسنين" للتشاور. هذا الشكل شبيه بما عرفه العرب قبل الإسلام (دار الندوة).
+            </li>
+            <li>
+                <strong>الديمقراطية القديمة (أثينا - القرن 5 ق.م):</strong> 
+                طبقت في "دولة المدينة". كانت ديمقراطية مباشرة، لكنها كانت <strong>ناقصة وانتقائية</strong>؛ حيث اقتصرت المشاركة على "المواطنين الأحرار الذكور" فقط، واستبعدت النساء، العبيد، والأجانب.
+            </li>
+            <li>
+                <strong>العصور الوسطى:</strong> 
+                تراجعت الديمقراطية لصالح الإمبراطوريات، لكنها بقيت حية في بعض المدن الصغيرة، وتأثرت لاحقاً بنظريات "العقد الاجتماعي" لجان جاك روسو وغيره.
+            </li>
+            <li>
+                <strong>الديمقراطية الحديثة:</strong> 
+                تبلورت بعد الثورات الكبرى (الفرنسية 1789م والأمريكية). ركزت على حقوق الإنسان، فصل السلطات، والنظام النيابي.
+            </li>
+        </ol>
+    </section>
+
+    <section id="types" class="section-card">
+        <h2>2. أشكال الديمقراطية (الممارسة العملية)</h2>
+        <p>لا توجد صورة واحدة للديمقراطية، بل تتخذ أشكالاً متعددة حسب طريقة ممارسة الشعب لسلطته:</p>
+
+        <h3>أولاً: الديمقراطية المباشرة</h3>
+        <p>
+            هو النظام الذي يحكم فيه الشعب نفسه بنفسه دون وسطاء. يجتمع المواطنون في هيئة جمعية عامة ويصوتون على القوانين. 
+            <strong>واقعها الآن:</strong> نادرة التطبيق جداً لاستحالة جمع الملايين في مكان واحد، وقد توجد في بعض المقاطعات السويسرية الصغيرة.
+        </p>
+
+        <h3>ثانياً: الديمقراطية النيابية (التمثيلية)</h3>
+        <p>
+            يقوم الشعب بانتخاب "نواب" يمارسون السلطة باسمه ونيابة عنه لفترة محددة. هذا هو النظام السائد عالمياً اليوم.
+        </p>
+        <ul>
+            <li><strong>المزايا:</strong> تناسب الدول الكبيرة، وتتيح اختيار ذوي الكفاءة والخبرة.</li>
+            <li><strong>الانتقادات:</strong> انتقدها الفيلسوف <strong>جان جاك روسو</strong> قائلاً إنها تسلب حرية الشعب، فالشعب حر فقط لحظة وضع الورقة في الصندوق، ثم يصبح عبداً لممثليه لسنوات.</li>
+        </ul>
+
+        <h3>ثالثاً: الديمقراطية شبه المباشرة</h3>
+        <p>
+            نظام وسط يجمع بين النظامين. يوجد فيه برلمان منتخب، لكن للشعب حق التدخل المباشر في حالات معينة عبر أدوات محددة:
+        </p>
+        <ul>
+            <li><strong>الاستفتاء الشعبي:</strong> أخذ رأي الشعب في قانون مصيري.</li>
+            <li><strong>الاقتراح الشعبي:</strong> حق مجموعة من الناخبين اقتراح مشروع قانون.</li>
+            <li><strong>حق الإقالة:</strong> حق الناخبين في عزل النائب قبل انتهاء مدته إذا خالف وعوده.</li>
+        </ul>
+    </section>
+
+    <section id="comparison" class="section-card">
+        <h2>3. الشورى والديمقراطية: اتفاق واختلاف</h2>
+        <p>رغم التشابه في رفض الاستبداد واحترام الرأي، إلا أن هناك فروقاً جوهرية بين النظامين كما ورد في الكتاب:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>وجه المقارنة</th>
+                    <th>الشورى الإسلامية</th>
+                    <th>الديمقراطية الغربية</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>المصدر والمرجعية</strong></td>
+                    <td>رباني (الوحي: الكتاب والسنة)</td>
+                    <td>بشري (وضعي / العقل البشري)</td>
+                </tr>
+                <tr>
+                    <td><strong>السيادة (الحاكمية)</strong></td>
+                    <td>لله وحده (الالتزام بالشرع)</td>
+                    <td>للشعب (الشعب مصدر السلطات)</td>
+                </tr>
+                <tr>
+                    <td><strong>الإلزام</strong></td>
+                    <td>خلاف فقهي (هل هي مُعلمة أم مُلزمة؟)</td>
+                    <td>مُلزمة (رأي الأغلبية 50%+1 يحسم القرار)</td>
+                </tr>
+                <tr>
+                    <td><strong>مجال التطبيق</strong></td>
+                    <td>في الأمور التي لا نص قطعي فيها</td>
+                    <td>شاملة لكل شؤون الحياة (حتى لو خالف الدين)</td>
+                </tr>
+                <tr>
+                    <td><strong>الحق والأغلبية</strong></td>
+                    <td>الحق يدور مع الدليل الشرعي لا مع الكثرة</td>
+                    <td>الكثرة العددية هي معيار الصواب والخطأ</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="jordan" class="section-card">
+        <h2>4. التجربة الديمقراطية في الأردن</h2>
+        <p>
+            يُعرف النظام في الأردن بأنه <strong>نيابي ملكي وراثي</strong>. وقد مرت الديمقراطية بمراحل تطور، أبرزها عودة الحياة النيابية عام 1989، وإلغاء الأحكام العرفية، وصدور قانون الأحزاب والمطبوعات.
+        </p>
+
+        <h3>الحقوق والحريات في الدستور الأردني (1952):</h3>
+        <p>كفل الدستور مجموعة واسعة من الحقوق، صُنفت كالتالي:</p>
+        <ol>
+            <li>
+                <strong>الحقوق والحريات الشخصية:</strong> 
+                حق الحياة، الحرية الشخصية، عدم التعرض للفرد، حرية التنقل، حرية السكن، وسرية المراسلات.
+            </li>
+            <li>
+                <strong>الحقوق والحريات الفكرية:</strong> 
+                حرية العقيدة والقيام بشعائر العبادة، حرية التعليم، حرية الصحافة والنشر، وحرية إبداء الرأي بالقول والكتابة.
+            </li>
+            <li>
+                <strong>حريات المجتمع الجماعية (السياسية):</strong> 
+                حق الاجتماع، حق تكوين الجمعيات والنقابات، وحق تأسيس الأحزاب السياسية (بشرط أن تكون غاياتها مشروعة ووسائلها سلمية).
+            </li>
+        </ol>
+    </section>
+
+    <section id="problems" class="section-card">
+        <h2>5. إشكاليات الديمقراطية في الوطن العربي</h2>
+        <p>
+            لماذا تتعثر الديمقراطية عندنا؟ لخص الكتاب (نقلاً عن المفكر جورج طرابيشي وغيره) هذه المعضلة في 8 إشكاليات عميقة:
+        </p>
+
+        <div class="accordion-container">
+            
+            <button class="accordion-btn">1. إشكالية المفتاح والتاج <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    يتساءل المفكرون: هل الديمقراطية هي "المفتاح السحري" الذي سيحل مشاكل الفقر والتخلف فوراً؟ أم أنها "تاج" يأتي تتويجاً ومكافأة لمسار طويل من التطور الاقتصادي والاجتماعي؟ <br>
+                    الخطأ يكمن في اعتقاد الناس أن الديمقراطية ستجلب الرفاهية فوراً (كحل سحري)، بينما هي في الواقع تحتاج إلى بنية تحتية اقتصادية وثقافية لكي تنجح.
+                </p>
+            </div>
+
+            <button class="accordion-btn">2. إشكالية الثمرة والبذرة (الاستيراد) <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    هل نأخذ الديمقراطية جاهزة من الغرب كمن يشتري "فاكهة" ناضجة ليأكلها فوراً؟ أم نأخذها كـ "بذرة" نزرعها في تربتنا المحلية ونرعاها لتنمو ببطء؟ <br>
+                    التجربة أثبتت أن استيراد الحلول الجاهزة (الفاكهة) غالباً ما يفشل لأن التربة الثقافية مختلفة. الحل يكمن في "الزراعة" والصبر على المراحل الانتقالية.
+                </p>
+            </div>
+
+            <button class="accordion-btn">3. إشكالية الدولة والمجتمع (العداء التاريخي) <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    توجد "ازدواجية" وعداء متبادل. المواطن العربي يرى الدولة "شراً" وعدواً (ممثلة في الشرطي، الضرائب، المخابرات)، والدولة ترى المجتمع "قاصراً" يجب ضبطه وقمعه. <br>
+                    الديمقراطية لا يمكن أن تقوم في ظل هذا العداء؛ هي تحتاج مصالحة تاريخية، بحيث يرى المواطن الدولةَ ممثلةً له لا سيفاً مسلطاً عليه.
+                </p>
+            </div>
+
+            <button class="accordion-btn">4. إشكالية الدولة القُطرية والقومية <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    عاش الجيل العربي ممزقاً بين "الواقع" (الدولة القطرية بحدودها الحالية: الأردن، مصر، سوريا..) وبين "الحلم" (الوحدة العربية الشاملة). <br>
+                    تم رفض الدولة القطرية باعتبارها "صنيعة استعمار" غير شرعية. لكن لبناء ديمقراطية حقيقية، يجب أولاً الاعتراف بالدولة القطرية الحالية كإطار شرعي ووحيد للممارسة السياسية.
+                </p>
+            </div>
+
+            <button class="accordion-btn">5. إشكالية الإصلاح أم الثورة <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    هل التغيير يأتي بـ "الثورة" التي تقتلع النظام من جذوره؟ أم بـ "الإصلاح" المتدرج؟ <br>
+                    الكتاب يرجح كفة الإصلاح، لأن الثورات الانقلابية في تاريخنا العربي غالباً ما أنتجت أنظمة دكتاتورية جديدة أشد قسوة من السابقة. الديمقراطية عملية تراكمية.
+                </p>
+            </div>
+
+            <button class="accordion-btn">6. إشكالية الأغلبية (العددية أم السياسية؟) <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    في الغرب، الأغلبية هي أغلبية "سياسية" (حزب يفوز ببرنامج، ويمكن أن يخسر غداً وتتغير الأغلبية). في الوطن العربي، غالباً ما تُفهم الأغلبية بمفهوم "طائفي" أو "عرقي" أو "ديني" (أغلبية عددية ثابتة). <br>
+                    الديمقراطية تتعطل إذا تحولت الأغلبية إلى هيمنة دائمة لطائفة معينة تلغي الآخرين للأبد.
+                </p>
+            </div>
+            
+             <button class="accordion-btn">7. إشكالية الأحزاب (عقائدية أم برامجية؟) <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    الأحزاب العربية غالباً "عقائدية" (تمتلك الحقيقة المطلقة وتكفر الآخر سياسياً). <br>
+                    الديمقراطية تتطلب أحزاباً "برامجية" تقبل الآخر، وتطرح حلولاً عملية للمشاكل (اقتصاد، تعليم، صحة) بدلاً من الشعارات الأيديولوجية الكبرى.
+                </p>
+            </div>
+
+            <button class="accordion-btn">8. الديمقراطية والمجتمع (النمط الأبوي) <span class="icon">+</span></button>
+            <div class="accordion-content">
+                <p>
+                    هل يمكن أن نكون ديمقراطيين في السياسة ونحن دكتاتوريين في المنزل؟ <br>
+                    الأب يمارس القمع على أبنائه، والزوج على زوجته، والمدير على موظفيه. هذه "البنية البطريركية (الأبوية)" تعيق الديمقراطية. الديمقراطية ثقافة تبدأ من البيت والمدرسة قبل صندوق الاقتراع.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="quiz-cta">
+        <h3>هل أنت مستعد لاختبار معلوماتك؟</h3>
+        <p>تم تجهيز 50 سؤال (اختيار من متعدد) تغطي كافة المواضيع أعلاه.</p>
+        <br>
+        <a href="quiz.html" class="quiz-btn">ابدأ الاختبار الآن ⬅</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>تم التصميم والتطوير بواسطة الطالب: <strong>أسامة علي النمراوي</strong></p>
+    <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">جميع الحقوق محفوظة &copy; 2025</p>
+</footer>
+
+<script>
+    // كود بسيط لتشغيل القوائم المنسدلة (Accordion)
+    var acc = document.getElementsByClassName("accordion-btn");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            var icon = this.querySelector(".icon");
+            
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+                icon.innerText = "+";
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+                icon.innerText = "-";
+            } 
+        });
+    }
+</script>
+
+</body>
+</html>
